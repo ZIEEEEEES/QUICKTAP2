@@ -1386,9 +1386,10 @@ window.filterMenu = (category, isArchive = false) => {
   currentMenuFilter = category
   menuArchiveMode = isArchive
   document.querySelectorAll(".cat-pill").forEach((b) => b.classList.remove("active"))
-  // Find the button with matching text or 'all'
+  // Find the button with matching text
   document.querySelectorAll(".cat-pill").forEach((b) => {
-    if (b.textContent.trim().toLowerCase() === category.toLowerCase()) {
+    const btnText = b.textContent.trim().toLowerCase()
+    if ((isArchive && btnText === "archived") || (!isArchive && btnText === category.toLowerCase())) {
       b.classList.add("active")
     }
   })
@@ -2141,7 +2142,7 @@ async function loadMenu() {
     })
 
     let filteredGroups =
-      currentMenuFilter === "all"
+      menuArchiveMode || currentMenuFilter === "all"
         ? sortedGroups
         : sortedGroups.filter((g) => {
             const catName = getCategoryName(Number(g.category_id)).toLowerCase();
