@@ -891,7 +891,7 @@ function updateOrderDisplay() {
 
     const row = document.createElement("tr")
     row.innerHTML = `
-      <td>${item.isSpecial ? `<span style="font-weight:600;">🎯 ${item.name}</span>` : item.name}</td>
+      <td>${item.isSpecial ? `<span style="font-weight:600;">* ${item.name}</span>` : item.name}</td>
       <td>₱${Number(item.price || 0).toFixed(2)}</td>
       <td>
         <div class="qty-control-wrapper">
